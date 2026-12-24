@@ -1,12 +1,19 @@
 # opencode-ram-disk-status
 
-Plugin TUI untuk [OpenCode](https://opencode.ai) yang menampilkan pemakaian RAM dan disk di footer CLI.
+Plugin TUI untuk [OpenCode](https://opencode.ai) yang menampilkan pemakaian RAM dan disk di footer CLI, dalam kotak neon dengan teks bergulir seperti ticker berita.
 
 ```
-RAM 99% · DISK 91%
+╭────────────────────────────────────╮
+│ RAM ▰▰▰▰ 100%  ✦  DISK ▰▰▰▰ 92%    │
+╰────────────────────────────────────╯
 ```
 
-RAM dibaca dari `node:os`, disk dari `df -Pk <location>` (macOS/Linux). Status refresh tiap 5 detik.
+- Border neon berdenyut terang/gelap (`#00FFFF` ↔ `#0B4F5A`) tiap 1,2 detik, latar gelap.
+- Teks status bergeser 1 kolom tiap 250 ms di lebar tetap 34 kolom.
+- Bar 4 blok + warna per pemakaian: `<80%` biru neon, `≥80%` oranye, `≥90%` merah.
+- RAM dibaca dari `node:os`, disk dari `df -Pk <location>` (macOS/Linux). Status refresh tiap 5 detik.
+
+Kotak border menambah 2 baris tinggi footer; OpenCode menyembunyikan footer saat terminal <14 baris / <44 kolom.
 
 ## Pasang
 
