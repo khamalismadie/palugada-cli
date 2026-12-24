@@ -3,7 +3,7 @@
 Plugin TUI untuk [OpenCode](https://opencode.ai) yang menampilkan pemakaian RAM dan disk di footer CLI.
 
 ```
-RAM 7.9/8.0G · DISK 90.2/225.8G
+RAM 99% · DISK 91%
 ```
 
 RAM dibaca dari `node:os`, disk dari `df -Pk <location>` (macOS/Linux). Status refresh tiap 5 detik.

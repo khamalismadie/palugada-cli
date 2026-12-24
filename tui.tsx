@@ -3,21 +3,20 @@ import { freemem, totalmem } from "node:os"
 import { createSignal } from "solid-js"
 import { Plugin } from "@opencode/plugin/tui"
 
-const GIB = 1024 ** 3
-const fmt = (bytes: number) => `${(bytes / GIB).toFixed(1)}G`
+const pct = (used: number, total: number) => (total > 0 ? `${Math.round((used / total) * 100)}%` : "?")
 
 function disk(dir: string) {
   try {
     const line = execFileSync("df", ["-Pk", dir], { encoding: "utf8" }).trim().split("\n")[1]
     const [, , used, avail] = line.split(/\s+/)
-    return `${fmt(Number(used) * 1024)}/${fmt((Number(used) + Number(avail)) * 1024)}`
+    return pct(Number(used), Number(used) + Number(avail))
   } catch {
     return "?"
   }
 }
 
 function status(dir: string) {
-  return `RAM ${fmt(totalmem() - freemem())}/${fmt(totalmem())} · DISK ${disk(dir)}`
+  return `RAM ${pct(totalmem() - freemem(), totalmem())} · DISK ${disk(dir)}`
 }
 
 export default Plugin.define({
