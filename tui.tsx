@@ -101,13 +101,13 @@ export default Plugin.define({
       name: "neon-jump",
       render: () => (
         <box flexDirection="column" paddingLeft={2} paddingRight={2} paddingTop={1} flexShrink={0}>
-          <text fg="#00FFFF">{`NEON JUMP   score ${game().score}  hi ${saved.hi}   [space] lompat  [escape] keluar`}</text>
+          <text fg="#00FFFF">{`NEON JUMP   score ${game().score}  hi ${saved.hi}   [space] jump  [escape] exit`}</text>
           <text fg={game().jump ? "#FFB84D" : "#66FFFF"}>
             {" ".repeat(game().jump ? 8 : 4) + (game().jump ? "^" : "▲") + " ".repeat(Math.max(0, game().obstacle - (game().jump ? 9 : 5))) + "▰"}
           </text>
           <text fg="#0B4F5A">{"─".repeat(TRACK + 2)}</text>
           <text fg={context.theme.text.muted}>
-            {game().running ? "Hindari blok ▰ dengan lompat tepat waktu." : `Game over — skor ${game().score}. [space] main lagi`}
+            {game().running ? "Avoid the ▰ block with a well-timed jump." : `Game over — score ${game().score}. [space] play again`}
           </text>
         </box>
       ),
