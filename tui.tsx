@@ -23,7 +23,7 @@ function disk(dir: string, done: (value: number) => void) {
 }
 
 export default Plugin.define({
-  id: "ram-disk-status",
+  id: "palugada-cli",
   setup(context) {
     const dir = context.location?.current?.directory ?? process.cwd()
     const [usage, setUsage] = createSignal({ ram: pct(totalmem() - freemem(), totalmem()), disk: NaN })
@@ -31,7 +31,7 @@ export default Plugin.define({
     const [step, setStep] = createSignal(0)
     const [open, setOpen] = createSignal(false)
     const [game, setGame] = createSignal({ running: false, score: 0, jump: 0, obstacle: TRACK })
-    const [saved, setSaved] = context.storage.store("ram-disk-status", {
+    const [saved, setSaved] = context.storage.store("palugada-cli", {
       initial: { food: 80, fun: 80, at: Date.now(), hi: 0 },
     })
 
@@ -141,16 +141,16 @@ export default Plugin.define({
     context.keymap.layer(() => ({
       mode: "global",
       commands: [
-        { id: "ram-disk.game", title: "Neon Jump", group: "Fun", slash: { name: "game" }, palette: true, run: playGame },
+        { id: "palugada.game", title: "Neon Jump", group: "Fun", slash: { name: "game" }, palette: true, run: playGame },
         {
-          id: "ram-disk.feed",
+          id: "palugada.feed",
           title: "Feed pet",
           group: "Fun",
           slash: { name: "pet feed" },
           run: () => setSaved({ food: Math.min(100, saved.food + 20), at: Date.now() }),
         },
         {
-          id: "ram-disk.play",
+          id: "palugada.play",
           title: "Play with pet",
           group: "Fun",
           slash: { name: "pet play" },
@@ -158,9 +158,9 @@ export default Plugin.define({
         },
         ...(open()
           ? [
-              { id: "ram-disk.jump", bind: "space", title: "Jump", group: "Fun", run: jump },
+              { id: "palugada.jump", bind: "space", title: "Jump", group: "Fun", run: jump },
               {
-                id: "ram-disk.exit",
+                id: "palugada.exit",
                 bind: "escape",
                 title: "Exit Neon Jump",
                 group: "Fun",
