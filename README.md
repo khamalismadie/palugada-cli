@@ -1,44 +1,40 @@
-# opencode-ram-disk-status
+# Palugada CLI
 
-Plugin TUI untuk [OpenCode](https://opencode.ai) yang menampilkan pemakaian RAM, disk, jam, dan tamagotchi di footer CLI, dalam kotak neon dengan teks bergulir seperti ticker berita plus mini-game.
+Universal CLI: 1001 arcade games + clock + pet + calculator + news untuk CLI mana juga.
 
-```
-╭────────────────────────────────────────────╮
-│ RAM ▰▰▰▰ 100%  ✦  DISK ▰▰▰▰ 92%  ✦  13:59  │
-╰────────────────────────────────────────────╯
-PET (•‿•) ♥▰▰▰▱ ✦▰▰▰▱
-```
-
-- Border neon berdenyut terang/gelap (`#00FFFF` ↔ `#0B4F5A`), latar gelap.
-- Teks status bergeser 1 kolom tiap 250 ms di lebar tetap 42 kolom.
-- Bar 4 blok + warna per pemakaian: `<80%` biru neon, `≥80%` oranye, `≥90%` merah.
-- Jam digital `HH:MM:SS` dan mood pet ikut bergulir di ticker.
-- Pet di `prompt.footer.status`: wajah ASCII (`(•‿•)`, `(•_•)`, `(>_<)`), bar `♥` (kenyang) dan `✦` (senang), berkurang mengikuti waktu dan stres RAM/DISK ≥90%, tersimpan di storage OpenCode.
-- Perintah: `/pet feed` (+20 kenyang), `/pet play` (+20 senang), `/game` buka **Neon Jump** — tekan `space` untuk lompat dari blok `▰`, `escape` keluar, skor tertinggi tersimpan.
-- RAM dibaca dari `node:os`, disk dari `df -Pk <location>` (macOS/Linux). Status refresh tiap 5 detik.
-
-Kotak border menambah 2 baris tinggi footer; OpenCode menyembunyikan footer saat terminal <14 baris / <44 kolom.
+## Fitur
+- **Status**: RAM/Disk dalam kotak neon berdenyut (`#00FFFF` ↔ `#0B4F5A`)
+- **Clock**: `HH:MM:SS` bergulir di footer
+- **Pet**: Tamagotchi ASCII di sidebar (mood, kenyang, senang)
+- **Arcade**: 8 genre × 1001 varian (runner, snake, paddle, shooter, stack, maze, crossing, memory)
+  - `/game` — menu genre  
+  - `/game random` — game acak  
+  - `/game <seed>` — game spesifik  
+- **Calculator**: `/calc 1+2*3` → hasil, `/calc mem <n>` → simpan/nyimpan
+- **News**: `/news` — berita terkini (RSS/MCP), refresh tiap 15 menit, cache 10 berita terakhir
+- **Controls**: `arrow` + `z` + `space` + `escape`
 
 ## Pasang
 
+### Via npm
+```bash
+npm install khamal/palugada-cli
+```
+
+### Local plugin (OpenCode)
 Tambahkan ke `~/.config/opencode/cli.json`:
-
 ```json
 {
-  "plugins": ["opencode-ram-disk-status"]
+  "plugins": ["/path/to/palugada-cli"]
 }
 ```
 
-Atau untuk plugin lokal tanpa install npm:
-
-```json
-{
-  "plugins": ["/path/ke/folder/plugin"]
-}
+## Contoh Tampilan
 ```
-
-Plugin TUI-only; tidak perlu entri di `opencode.json`. Jalankan `/reload` setelah mengubah config.
+╭────────────────────────────────────╮
+│ RAM ▰▰▰▰ 100%  ✦  DISK ▰▰▰▰ 92%    │
+╰────────────────────────────────────╯
+```
 
 ## Lisensi
-
-MIT
+MIT — boleh fork + modifikasi arcade engine

@@ -1,10 +1,10 @@
 {
-  "name": "opencode-ram-disk-status",
-  "version": "1.0.0",
-  "description": "OpenCode TUI plugin showing RAM and disk usage in the CLI footer",
+  "name": "palugada-cli",
+  "version": "2.0.0",
+  "description": "Universal CLI: 1001 arcade games + clock + pet + calculator + news",
   "type": "module",
   "license": "MIT",
-  "keywords": ["opencode", "opencode-plugin", "status", "ram", "disk"],
+  "keywords": ["cli", "games", "arcade", "calculator", "news", "ram", "disk", "status", "pet", "clock"],
   "exports": {
     "./tui": "./tui.tsx"
   },
